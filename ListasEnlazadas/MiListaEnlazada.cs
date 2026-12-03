@@ -197,4 +197,55 @@ public class MiListaEnlazada
 
         return texto.ToString();
     }
+
+    // ANÁLISIS NUMÉRICO
+
+    // 7. Determina si un número es par
+    public bool EsPar(int numero)
+    {
+        return numero % 2 == 0;
+    }
+
+    // 8. Determina si un número es primo (solo prueba divisores hasta la raíz)
+    public bool EsPrimo(int numero)
+    {
+        if (numero < 2) return false;
+        if (numero == 2) return true;
+        if (numero % 2 == 0) return false;
+
+        for (int i = 3; (long)i * i <= numero; i += 2)
+        {
+            if (numero % i == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // 9. Devuelve una nueva lista con los números pares
+    public MiListaEnlazada ObtenerPares()
+    {
+        MiListaEnlazada pares = new MiListaEnlazada();
+        Nodo actual = _inicio;
+        while (actual != null)
+        {
+            if (EsPar(actual.Dato))
+                pares.Agregar(actual.Dato);
+            actual = actual.Siguiente;
+        }
+        return pares;
+    }
+
+    // 10. Devuelve una nueva lista con los números primos
+    public MiListaEnlazada ObtenerPrimos()
+    {
+        MiListaEnlazada primos = new MiListaEnlazada();
+        Nodo actual = _inicio;
+        while (actual != null)
+        {
+            if (EsPrimo(actual.Dato))
+                primos.Agregar(actual.Dato);
+            actual = actual.Siguiente;
+        }
+        return primos;
+    }
 }
