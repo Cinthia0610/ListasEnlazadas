@@ -248,4 +248,65 @@ public class MiListaEnlazada
         }
         return primos;
     }
+
+    // BÚSQUEDAS 
+
+    // 11. Búsqueda secuencial: devuelve la posición o -1 si no lo encuentra
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = _inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+                return posicion;
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1;
+    }
+
+    // 12. Búsqueda secuencial mejorada: además cuenta las comparaciones
+    public int BusquedaSecuencialMejorada(int valor, out long comparaciones)
+    {
+        comparaciones = 0;
+        Nodo actual = _inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            comparaciones++;
+            if (actual.Dato == valor)
+                return posicion;
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1;
+    }
+
+    // 13. Busca todas las posiciones donde aparece el valor
+    public MiListaEnlazada BuscarTodos(int valor)
+    {
+        MiListaEnlazada posiciones = new MiListaEnlazada();
+        Nodo actual = _inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+                posiciones.Agregar(posicion);
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return posiciones;
+    }
+
+    // Muestra el tiempo de un cronómetro en minutos, segundos, milisegundos y nanosegundos
+    public static void MostrarTiempo(Stopwatch cronometro)
+    {
+        double nanosegundos = cronometro.ElapsedTicks * (1_000_000_000.0 / Stopwatch.Frequency);
+        Console.WriteLine("Tiempo:");
+        Console.WriteLine("  Minutos:       " + cronometro.Elapsed.TotalMinutes.ToString("F6"));
+        Console.WriteLine("  Segundos:      " + cronometro.Elapsed.TotalSeconds.ToString("F4"));
+        Console.WriteLine("  Milisegundos:  " + cronometro.Elapsed.TotalMilliseconds.ToString("F2"));
+        Console.WriteLine("  Nanosegundos:  " + nanosegundos.ToString("F0"));
+    }
 }
