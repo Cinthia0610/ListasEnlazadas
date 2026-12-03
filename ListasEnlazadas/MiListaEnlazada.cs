@@ -1,0 +1,200 @@
+﻿using System;
+using System.Diagnostics;
+using System.Text;
+
+public class MiListaEnlazada
+{
+    private Nodo _inicio;
+    private Nodo _fin;
+    private int _cantidad;
+
+    public bool EstaVacia
+    {
+        get { return _cantidad == 0; }
+    }
+
+    public int Cantidad
+    {
+        get { return _cantidad; }
+    }
+
+    public MiListaEnlazada()
+    {
+        _inicio = null;
+        _fin = null;
+        _cantidad = 0;
+    }
+
+    // GESTIÓN DE DATOS
+
+    // 1. Agrega un elemento al final de la lista
+    public void Agregar(int valor)
+    {
+        Nodo nuevo = new Nodo(valor);
+
+        if (EstaVacia)
+        {
+            _inicio = nuevo;
+            _fin = nuevo;
+        }
+        else
+        {
+            _fin.Siguiente = nuevo;
+            _fin = nuevo;
+        }
+        _cantidad++;
+    }
+
+    // Recorre la lista hasta la posición indicada y devuelve ese nodo
+    private Nodo ObtenerNodo(int posicion)
+    {
+        Nodo actual = _inicio;
+        for (int i = 0; i < posicion; i++)
+        {
+            actual = actual.Siguiente;
+        }
+        return actual;
+    }
+
+    // 2. Inserta un elemento en una posición específica
+    public bool Insertar(int posicion, int valor)
+    {
+        if (posicion < 0 || posicion > _cantidad)
+            return false;
+
+        if (posicion == _cantidad)
+        {
+            Agregar(valor);
+            return true;
+        }
+
+        Nodo nuevo = new Nodo(valor);
+
+        if (posicion == 0)
+        {
+            nuevo.Siguiente = _inicio;
+            _inicio = nuevo;
+        }
+        else
+        {
+            Nodo anterior = ObtenerNodo(posicion - 1);
+            nuevo.Siguiente = anterior.Siguiente;
+            anterior.Siguiente = nuevo;
+        }
+        _cantidad++;
+        return true;
+    }
+
+    // 3a. Elimina el elemento de una posición
+    public bool EliminarPorPosicion(int posicion)
+    {
+        if (posicion < 0 || posicion >= _cantidad)
+            return false;
+
+        if (posicion == 0)
+        {
+            _inicio = _inicio.Siguiente;
+            if (_inicio == null)
+                _fin = null;
+        }
+        else
+        {
+            Nodo anterior = ObtenerNodo(posicion - 1);
+            anterior.Siguiente = anterior.Siguiente.Siguiente;
+            if (anterior.Siguiente == null)
+                _fin = anterior;
+        }
+        _cantidad--;
+        return true;
+    }
+
+    // 3b. Elimina la primera aparición de un valor
+    public bool EliminarPorValor(int valor)
+    {
+        Nodo actual = _inicio;
+        Nodo anterior = null;
+
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                if (anterior == null)
+                    _inicio = actual.Siguiente;
+                else
+                    anterior.Siguiente = actual.Siguiente;
+
+                if (actual == _fin)
+                    _fin = anterior;
+
+                _cantidad--;
+                return true;
+            }
+            anterior = actual;
+            actual = actual.Siguiente;
+        }
+        return false;
+    }
+
+    // 4. Cambia el valor de una posición
+    public bool Cambiar(int posicion, int nuevoValor)
+    {
+        if (posicion < 0 || posicion >= _cantidad)
+            return false;
+
+        Nodo nodo = ObtenerNodo(posicion);
+        nodo.Dato = nuevoValor;
+        return true;
+    }
+
+    // Deja la lista vacía
+    public void Vaciar()
+    {
+        _inicio = null;
+        _fin = null;
+        _cantidad = 0;
+    }
+
+    // 5. Llena la lista con valores aleatorios (reemplaza el contenido anterior)
+    //    Con la misma semilla siempre se generan los mismos números,
+    //    así los 3 ordenamientos se pueden comparar con los mismos datos.
+    public void Llenar(int cantidad, int minimo, int maximo, int semilla)
+    {
+        Vaciar();
+        Random aleatorio = new Random(semilla);
+        for (int i = 0; i < cantidad; i++)
+        {
+            Agregar(aleatorio.Next(minimo, maximo + 1));
+        }
+    }
+
+    // 6. Muestra el contenido completo de la lista
+    public override string ToString()
+    {
+        return ToString(_cantidad);
+    }
+
+    // Muestra solo los primeros 'limite' elementos (útil con listas enormes)
+    public string ToString(int limite)
+    {
+        if (EstaVacia)
+            return "La lista está vacía.";
+
+        StringBuilder texto = new StringBuilder();
+        Nodo actual = _inicio;
+        int contador = 0;
+
+        while (actual != null && contador < limite)
+        {
+            texto.Append(actual.Dato);
+            if (actual.Siguiente != null && contador < limite - 1)
+                texto.Append(" → ");
+            actual = actual.Siguiente;
+            contador++;
+        }
+
+        if (_cantidad > limite)
+            texto.Append(" ... (" + (_cantidad - limite) + " elementos más)");
+
+        return texto.ToString();
+    }
+}
