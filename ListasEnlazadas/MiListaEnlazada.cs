@@ -309,4 +309,105 @@ public class MiListaEnlazada
         Console.WriteLine("  Milisegundos:  " + cronometro.Elapsed.TotalMilliseconds.ToString("F2"));
         Console.WriteLine("  Nanosegundos:  " + nanosegundos.ToString("F0"));
     }
+
+    // ORDENAMIENTOS 
+
+    // 14. Burbuja: compara vecinos e intercambia los datos si están desordenados
+    public void OrdenarBurbuja()
+    {
+        if (_cantidad < 2) return;
+
+        bool huboCambio;
+        Nodo limite = null; // a partir de aquí la lista ya está ordenada
+
+        do
+        {
+            huboCambio = false;
+            Nodo actual = _inicio;
+
+            while (actual.Siguiente != limite)
+            {
+                if (actual.Dato > actual.Siguiente.Dato)
+                {
+                    int temporal = actual.Dato;
+                    actual.Dato = actual.Siguiente.Dato;
+                    actual.Siguiente.Dato = temporal;
+                    huboCambio = true;
+                }
+                actual = actual.Siguiente;
+            }
+            limite = actual;
+        } while (huboCambio);
+    }
+
+    // 15. Selección: busca el mínimo del resto y lo pone en su lugar
+    public void OrdenarSeleccion()
+    {
+        Nodo i = _inicio;
+        while (i != null && i.Siguiente != null)
+        {
+            Nodo minimo = i;
+            Nodo j = i.Siguiente;
+
+            while (j != null)
+            {
+                if (j.Dato < minimo.Dato)
+                    minimo = j;
+                j = j.Siguiente;
+            }
+
+            if (minimo != i)
+            {
+                int temporal = i.Dato;
+                i.Dato = minimo.Dato;
+                minimo.Dato = temporal;
+            }
+            i = i.Siguiente;
+        }
+    }
+
+    // 16. Inserción: toma cada nodo y lo inserta en su lugar dentro de una lista ordenada
+    public void OrdenarInsercion()
+    {
+        if (_cantidad < 2) return;
+
+        Nodo inicioOrdenada = null;
+        Nodo finOrdenada = null;
+        Nodo actual = _inicio;
+
+        while (actual != null)
+        {
+            Nodo siguiente = actual.Siguiente;
+
+            if (inicioOrdenada == null || actual.Dato < inicioOrdenada.Dato)
+            {
+                // Va al principio
+                actual.Siguiente = inicioOrdenada;
+                inicioOrdenada = actual;
+                if (finOrdenada == null)
+                    finOrdenada = actual;
+            }
+            else if (actual.Dato >= finOrdenada.Dato)
+            {
+                // Va al final
+                finOrdenada.Siguiente = actual;
+                actual.Siguiente = null;
+                finOrdenada = actual;
+            }
+            else
+            {
+                // Va en medio: se busca el nodo después del cual debe ir
+                Nodo auxiliar = inicioOrdenada;
+                while (auxiliar.Siguiente.Dato <= actual.Dato)
+                    auxiliar = auxiliar.Siguiente;
+
+                actual.Siguiente = auxiliar.Siguiente;
+                auxiliar.Siguiente = actual;
+            }
+            actual = siguiente;
+        }
+
+        _inicio = inicioOrdenada;
+        _fin = finOrdenada;
+    }
 }
