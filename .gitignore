@@ -5,3 +5,5 @@
 /ListasEnlazadas/obj
 /ListasEnlazadas/.vs
 /.vs
+bin/
+obj/
